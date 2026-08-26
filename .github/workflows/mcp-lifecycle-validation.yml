@@ -26,6 +26,7 @@ jobs:
           workspaces: codex-rs -> target
       - uses: taiki-e/install-action@nextest
       - run: cargo fmt --all -- --check
+      - run: cargo build -p codex-rmcp-client --bin test_stdio_server
       - run: cargo nextest run -p codex-core completed_turn_stops_idle_stdio_mcp_and_next_turn_restarts_it
       - run: cargo nextest run -p codex-core mcp_refresh_cleanup
       - run: cargo nextest run -p codex-core mcp_tool_cache
