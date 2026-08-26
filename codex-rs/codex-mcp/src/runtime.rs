@@ -331,6 +331,7 @@ impl McpRuntime {
             auth_token: current.auth_token.clone(),
             plugins_available: current.plugins_available,
             ready_selected_capability_roots: current.ready_selected_capability_roots.clone(),
+            selected_environments: current.selected_environments.clone(),
             cached_binding: Mutex::new(None),
         }));
         self.stdio_restart_pending.store(true, Ordering::Release);
