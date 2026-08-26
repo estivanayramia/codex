@@ -1,0 +1,31 @@
+name: MCP lifecycle validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-rust-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: codex-rs -> target
+      - run: cargo fmt --all -- --check
+      - run: cargo test -p codex-core completed_turn_stops_idle_stdio_mcp_and_next_turn_restarts_it
+      - run: cargo test -p codex-core mcp_refresh_cleanup
+      - run: cargo test -p codex-core mcp_tool_cache
+      - run: cargo test -p codex-mcp
