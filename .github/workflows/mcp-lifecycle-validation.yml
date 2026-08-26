@@ -24,8 +24,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: codex-rs -> target
+      - uses: taiki-e/install-action@nextest
       - run: cargo fmt --all -- --check
-      - run: cargo test -p codex-core completed_turn_stops_idle_stdio_mcp_and_next_turn_restarts_it
-      - run: cargo test -p codex-core mcp_refresh_cleanup
-      - run: cargo test -p codex-core mcp_tool_cache
-      - run: cargo test -p codex-mcp
+      - run: cargo nextest run -p codex-core completed_turn_stops_idle_stdio_mcp_and_next_turn_restarts_it
+      - run: cargo nextest run -p codex-core mcp_refresh_cleanup
+      - run: cargo nextest run -p codex-core mcp_tool_cache
+      - run: cargo nextest run -p codex-mcp
